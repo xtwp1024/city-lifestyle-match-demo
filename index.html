@@ -1,0 +1,2351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="description" content="用 8 道生活方式问题，比较你和城市的匹配与取舍。" />
+    <title>性格匹配城市 · 找到适合你的生活节奏</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f7f5ef;
+        --card: #fffefa;
+        --ink: #263530;
+        --muted: #707971;
+        --line: #e8e7df;
+        --green: #315f4d;
+        --mint: #e9f0e8;
+        --orange: #aa5b3f;
+        --orange-bg: #f8eee8;
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        min-height: 100vh;
+      }
+      button {
+        font: inherit;
+      }
+      .page {
+        width: min(100% - 40px, 960px);
+        margin: auto;
+        padding: 25px 0 35px;
+      }
+      .top,
+      .stats,
+      .quizmeta,
+      .row,
+      .actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .top {
+        margin-bottom: 48px;
+      }
+      .brand {
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .topnote,
+      .muted {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 31px;
+        height: 31px;
+        margin-right: 8px;
+        border-radius: 11px;
+        background: var(--green);
+        color: #fff;
+      }
+      .view[hidden],
+      [hidden] {
+        display: none !important;
+      }
+      .introgrid {
+        display: grid;
+        grid-template-columns: 1fr 0.85fr;
+        gap: 42px;
+        align-items: center;
+        padding-bottom: 38px;
+      }
+      .eyebrow,
+      .dim {
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+      }
+      .intro h1 {
+        font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+        font-size: clamp(39px, 6vw, 61px);
+        letter-spacing: -0.055em;
+        line-height: 1.2;
+        margin: 18px 0;
+      }
+      .introcopy {
+        max-width: 460px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .button {
+        min-height: 48px;
+        padding: 0 21px;
+        border: 0;
+        border-radius: 99px;
+        background: var(--green);
+        color: white;
+        font-weight: 650;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .button:hover {
+        background: #23483b;
+      }
+      .button:disabled {
+        opacity: 0.48;
+        cursor: not-allowed;
+      }
+      .button:focus-visible,
+      .option:focus-visible,
+      .text:focus-visible,
+      .priority:focus-visible,
+      .share-button:focus-visible {
+        outline: 3px solid #8bab91;
+        outline-offset: 3px;
+      }
+      .intro .button {
+        margin-top: 19px;
+      }
+      .micro {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .art {
+        min-height: 260px;
+        position: relative;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid #e6e6dc;
+        border-radius: 25px;
+        background: linear-gradient(145deg, #edf1e9, #e4e9e3 65%, #f2ece2);
+      }
+      .sun {
+        position: absolute;
+        top: 38px;
+        right: 18%;
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        background: #e7bd87;
+      }
+      .hill {
+        position: absolute;
+        bottom: -70px;
+        width: 125%;
+        height: 160px;
+        border-radius: 50% 50% 0 0/40% 40% 0 0;
+        background: #89a18a;
+        transform: rotate(-7deg);
+      }
+      .hill.backhill {
+        bottom: -32px;
+        left: -45px;
+        width: 100%;
+        height: 132px;
+        background: #b5c2a9;
+        transform: rotate(12deg);
+      }
+      .artcard {
+        z-index: 1;
+        width: 78%;
+        padding: 21px;
+        border-radius: 18px;
+        background: #fffefae8;
+        box-shadow: 0 12px 40px #26353020;
+      }
+      .arttitle {
+        margin: 9px 0 15px;
+        font:
+          22px Georgia,
+          serif;
+      }
+      .pill {
+        display: inline-block;
+        margin-right: 4px;
+        padding: 6px 9px;
+        border-radius: 99px;
+        background: var(--mint);
+        color: #45614e;
+        font-size: 11px;
+      }
+      .stats {
+        justify-content: flex-start;
+        gap: 36px;
+        padding-top: 19px;
+        border-top: 1px solid var(--line);
+      }
+      .stat strong {
+        display: block;
+        font:
+          22px Georgia,
+          serif;
+      }
+      .stat span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .quizmeta {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .progress {
+        height: 4px;
+        margin: 12px 0 24px;
+        border-radius: 99px;
+        background: #e7e8df;
+        overflow: hidden;
+      }
+      .fill {
+        height: 100%;
+        background: var(--green);
+        transition: width 0.2s;
+      }
+      .card {
+        padding: clamp(22px, 5vw, 42px);
+        border: 1px solid var(--line);
+        border-radius: 23px;
+        background: var(--card);
+        box-shadow: 0 18px 48px #24342b11;
+      }
+      .qtitle {
+        margin: 12px 0;
+        font:
+          600 clamp(25px, 5vw, 36px)/1.4 Georgia,
+          "Noto Serif SC",
+          "Songti SC",
+          serif;
+      }
+      .qsub {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      .options {
+        display: grid;
+        gap: 9px;
+      }
+      .option {
+        width: 100%;
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: white;
+        text-align: left;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .option:hover,
+      .option[aria-pressed="true"] {
+        border-color: var(--green);
+        background: #f0f5ef;
+      }
+      .dot {
+        width: 19px;
+        height: 19px;
+        flex: 0 0 19px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #d4d9d1;
+        border-radius: 50%;
+        color: transparent;
+      }
+      .option[aria-pressed="true"] .dot {
+        background: var(--green);
+        color: white;
+      }
+      .olabel {
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .onum {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .priority-wrap {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .priority-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+        margin-bottom: 10px;
+      }
+      .priority-label {
+        font-size: 12px;
+        font-weight: 650;
+      }
+      .priority-help {
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .priorities {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .priority {
+        min-height: 43px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: white;
+        color: var(--muted);
+        font-size: 11px;
+        cursor: pointer;
+      }
+      .priority[aria-pressed="true"] {
+        border-color: var(--green);
+        background: var(--mint);
+        color: var(--green);
+        font-weight: 700;
+      }
+      .priority[data-weight="3"][aria-pressed="true"] {
+        border-color: var(--orange);
+        background: var(--orange-bg);
+        color: var(--orange);
+      }
+      .actions {
+        margin-top: 22px;
+      }
+      .text {
+        min-height: 42px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .text:hover {
+        color: var(--green);
+      }
+      .hero {
+        padding: 25px;
+        border-radius: 19px;
+        background: linear-gradient(120deg, #e7eee4, #f1eddf);
+      }
+      .row {
+        align-items: end;
+      }
+      .hero h1 {
+        margin: 8px 0 0;
+        font:
+          clamp(44px, 8vw, 60px) Georgia,
+          "Noto Serif SC",
+          serif;
+        letter-spacing: -0.06em;
+      }
+      .score {
+        color: var(--green);
+        font:
+          38px Georgia,
+          serif;
+        white-space: nowrap;
+      }
+      .description {
+        margin: 8px 0 0;
+        color: #59685c;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .status-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .status-chip {
+        padding: 5px 9px;
+        border-radius: 99px;
+        background: #fffefa;
+        color: #59645b;
+        font-size: 10px;
+      }
+      .status-chip.alert {
+        background: var(--orange-bg);
+        color: var(--orange);
+      }
+      .heading {
+        margin: 25px 0 12px;
+        font-size: 15px;
+      }
+      .reasons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+      }
+      .reason,
+      .mini {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: white;
+      }
+      .reason em {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 4px 7px;
+        border-radius: 99px;
+        background: var(--mint);
+        color: var(--green);
+        font-size: 10px;
+        font-style: normal;
+      }
+      .reason.friction em {
+        background: var(--orange-bg);
+        color: var(--orange);
+      }
+      .reason p,
+      .mini p {
+        margin: 0;
+        color: #59645b;
+        font-size: 11px;
+        line-height: 1.8;
+      }
+      .runnerups {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .mini .row {
+        margin-bottom: 7px;
+      }
+      .mini h3 {
+        margin: 0;
+        font:
+          20px Georgia,
+          serif;
+      }
+      .miniscore {
+        color: var(--green);
+        font:
+          19px Georgia,
+          serif;
+      }
+      .mini-flags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .mini-flag {
+        font-size: 10px;
+        color: #59645b;
+      }
+      .mini-flag.warn {
+        color: var(--orange);
+      }
+      .breakdown {
+        display: grid;
+        gap: 9px;
+      }
+      .axis-row {
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: white;
+      }
+      .axis-name {
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .axis-text {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.6;
+      }
+      .axis-bar {
+        height: 6px;
+        margin: 6px 0 3px;
+        border-radius: 99px;
+        background: #eff0ea;
+        overflow: hidden;
+      }
+      .axis-bar span {
+        display: block;
+        height: 100%;
+        border-radius: 99px;
+        background: #718d76;
+      }
+      .axis-score {
+        text-align: right;
+        font:
+          18px Georgia,
+          serif;
+        color: var(--green);
+        white-space: nowrap;
+      }
+      .axis-status {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 9px;
+        text-align: right;
+      }
+      .axis-status.warn {
+        color: var(--orange);
+        font-weight: 700;
+      }
+      .summary {
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.8;
+      }
+      .summary b {
+        color: var(--ink);
+      }
+      .share-panel,
+      .pair-panel {
+        margin-top: 20px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #fff;
+      }
+      .share-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .share-head h3 {
+        margin: 0;
+        font-size: 14px;
+      }
+      .share-head p {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.6;
+      }
+      .share-button {
+        min-height: 42px;
+        padding: 0 14px;
+        border: 1px solid #cfd9cf;
+        border-radius: 99px;
+        background: var(--mint);
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #shareCanvas {
+        display: block;
+        width: min(100%, 320px);
+        height: auto;
+        margin: 16px auto 0;
+        border-radius: 12px;
+        background: #f3f0e6;
+      }
+      .pair-panel summary {
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .pair-intro {
+        margin: 10px 0 14px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.8;
+      }
+      .pair-question {
+        margin: 0 0 12px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: white;
+      }
+      .pair-question legend {
+        padding: 0 5px;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1.6;
+      }
+      .pair-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .pair-option {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 10px;
+        line-height: 1.45;
+      }
+      .pair-option:has(input:checked) {
+        border-color: var(--green);
+        background: var(--mint);
+        color: var(--green);
+      }
+      .pair-option input {
+        accent-color: var(--green);
+      }
+      .pair-priorities {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .pair-priorities span {
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .pair-priorities label {
+        font-size: 10px;
+        cursor: pointer;
+      }
+      .pair-priorities input {
+        accent-color: var(--green);
+      }
+      .pair-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .pair-report {
+        margin-top: 15px;
+        padding: 15px;
+        border-radius: 13px;
+        background: #f1f4ed;
+      }
+      .pair-city {
+        font:
+          25px Georgia,
+          "Noto Serif SC",
+          serif;
+      }
+      .pair-formula {
+        margin: 7px 0;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.7;
+      }
+      .pair-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .pair-stat {
+        padding: 10px;
+        border-radius: 10px;
+        background: white;
+      }
+      .pair-stat strong {
+        display: block;
+        color: var(--green);
+        font:
+          20px Georgia,
+          serif;
+      }
+      .pair-stat span {
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .pair-conflicts {
+        margin-top: 12px;
+        color: #59645b;
+        font-size: 10px;
+        line-height: 1.8;
+      }
+      details {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+      }
+      summary:not(.pair-panel summary) {
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      details p,
+      .notice {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.85;
+      }
+      .tablewrap {
+        overflow: auto;
+      }
+      .matrix {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+      }
+      .matrix th,
+      .matrix td {
+        padding: 7px 5px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        white-space: nowrap;
+      }
+      .notice {
+        margin-top: 17px;
+        padding: 12px;
+        border-radius: 11px;
+        background: #f4f2ea;
+      }
+      .footer {
+        margin-top: 33px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        color: #858b83;
+        font-size: 10px;
+        line-height: 1.8;
+      }
+      @media (max-width: 680px) {
+        .page {
+          width: min(100% - 30px, 540px);
+          padding-top: 18px;
+        }
+        .top {
+          margin-bottom: 31px;
+        }
+        .introgrid {
+          grid-template-columns: 1fr;
+          gap: 22px;
+          padding-bottom: 28px;
+        }
+        .intro h1 {
+          font-size: clamp(39px, 10vw, 53px);
+        }
+        .art {
+          min-height: 220px;
+        }
+        .sun {
+          width: 80px;
+          height: 80px;
+        }
+        .hill {
+          height: 140px;
+        }
+        .hill.backhill {
+          height: 120px;
+        }
+        .stats {
+          gap: 18px;
+        }
+        .stat strong {
+          font-size: 19px;
+        }
+        .card {
+          padding: 21px 15px;
+        }
+        .reasons {
+          grid-template-columns: 1fr;
+        }
+        .runnerups {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 20px;
+        }
+        .hero h1 {
+          font-size: 45px;
+        }
+        .score {
+          font-size: 33px;
+        }
+        .axis-row {
+          grid-template-columns: 73px minmax(0, 1fr) auto;
+          gap: 7px;
+          padding: 10px 8px;
+        }
+        .axis-score {
+          font-size: 16px;
+        }
+        .share-panel {
+          padding: 14px;
+        }
+        .share-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .share-button {
+          width: 100%;
+        }
+        .pair-options {
+          grid-template-columns: 1fr;
+        }
+        .pair-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .actions {
+          align-items: stretch;
+          flex-direction: column-reverse;
+        }
+        .actions .button {
+          width: 100%;
+        }
+        .actions .text {
+          align-self: flex-start;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+      .matrix {
+        min-width: 900px;
+      }
+      .matrix small {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+        line-height: 1.5;
+        white-space: normal;
+        min-width: 86px;
+      }
+      .matrix th:first-child {
+        min-width: 180px;
+      }
+      .pair-conflicts ul {
+        margin: 7px 0 0;
+        padding-left: 19px;
+      }
+      .pair-conflicts li {
+        margin: 3px 0;
+      }
+      .share-controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .share-controls .share-button {
+        width: auto;
+      }
+      .pair-question-card {
+        padding-top: 8px;
+      }
+      .pair-city {
+        margin: 12px 0;
+        font-weight: 400;
+        line-height: 1.5;
+      }
+      .scale-table {
+        min-width: 400px;
+      }
+      .priority-head {
+        flex-wrap: wrap;
+      }
+      .option {
+        scroll-margin: 20px;
+      }
+      .tablewrap {
+        max-width: 100%;
+      }
+      .text {
+        line-height: 1.6;
+        text-align: left;
+      }
+      .hero h1:focus {
+        outline: none;
+      }
+      @media (max-width: 420px) {
+        .top {
+          align-items: flex-start;
+        }
+        .topnote {
+          max-width: 130px;
+          text-align: right;
+          line-height: 1.5;
+        }
+        .quizmeta {
+          align-items: flex-start;
+          flex-wrap: wrap;
+        }
+        .share-controls {
+          width: 100%;
+        }
+        .share-controls .share-button {
+          flex: 1;
+        }
+        .pair-panel {
+          padding: 14px;
+        }
+        .pair-stats {
+          grid-template-columns: 1fr;
+        }
+        .axis-row {
+          grid-template-columns: 68px minmax(0, 1fr) auto;
+        }
+        .axis-status {
+          max-width: 65px;
+          white-space: normal;
+        }
+        .priority-help {
+          line-height: 1.6;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page"><aside aria-label="演示说明" style="margin:0 0 16px;padding:12px;border:1px solid #dce4d8;border-radius:12px;font-size:12px;line-height:1.7;color:#315f4d">公开免费演示 · 结果仅供生活方式参考。本地址不用于收费交付。</aside>
+      <header class="top">
+        <div class="brand"><span class="mark" aria-hidden="true">城</span>城市生活图鉴</div>
+        <span class="topnote">一起看看怎样的生活更合拍</span>
+      </header>
+      <main>
+        <section id="intro" class="view intro">
+          <div class="introgrid">
+            <div>
+              <div class="eyebrow">FIND YOUR RHYTHM</div>
+              <h1>哪座城市，<br />更像你想过的生活？</h1>
+              <p class="introcopy">
+                8 道生活方式问题，探索你与 12
+                座城市的合拍处，也看见真正需要取舍的地方。重要偏好可加权，底线会单独标记。
+              </p>
+              <button id="start" class="button" type="button">开始测试 →</button>
+              <div class="micro">约 2 分钟 · 不用注册 · 答案留在当前页面</div>
+            </div>
+            <div class="art" aria-hidden="true">
+              <div class="sun"></div>
+              <div class="hill backhill"></div>
+              <div class="hill"></div>
+              <div class="artcard">
+                <span class="muted">给未来生活一个坐标</span>
+                <div class="arttitle">不必选最好的，选更合适的。</div>
+                <span class="pill">生活留白</span><span class="pill">城市烟火</span>
+              </div>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>08</strong><span>道生活偏好</span></div>
+            <div class="stat"><strong>12</strong><span>座预设城市</span></div>
+            <div class="stat"><strong>100%</strong><span>本机计算</span></div>
+          </div>
+        </section>
+        <section id="quiz" class="view" hidden>
+          <div class="quizmeta"><span id="count"></span><span id="pct"></span></div>
+          <div
+            class="progress"
+            role="progressbar"
+            aria-label="问卷进度"
+            aria-valuemin="0"
+            aria-valuemax="8"
+          >
+            <div id="fill" class="fill"></div>
+          </div>
+          <div class="card">
+            <div id="dim" class="dim"></div>
+            <h1 id="title" class="qtitle" tabindex="-1"></h1>
+            <p id="sub" class="qsub"></p>
+            <div id="options" class="options" role="radiogroup" aria-labelledby="title"></div>
+            <div class="priority-wrap">
+              <div class="priority-head">
+                <span class="priority-label">这项对你有多重要？</span
+                ><span class="priority-help">“底线”按画像差距 ≤ 1 分判断</span>
+              </div>
+              <div id="priorities" class="priorities" role="group" aria-label="偏好重要性"></div>
+            </div>
+            <div class="actions">
+              <button id="back" class="text" type="button">← 上一题</button
+              ><button id="next" class="button" type="button" disabled>选择一项继续 →</button>
+            </div>
+          </div>
+        </section>
+        <section id="result" class="view" hidden>
+          <div id="singleResult" class="card">
+            <div id="personalView">
+              <div class="quizmeta">
+                <span class="eyebrow">YOUR CITY MATCH</span
+                ><span>生活方式的灵感，不是城市排名</span>
+              </div>
+              <div id="hero"></div>
+              <h2 class="heading">最合拍的地方</h2>
+              <div id="reasons" class="reasons"></div>
+              <h2 class="heading">需要认真考虑的差异</h2>
+              <div id="frictions" class="reasons"></div>
+              <h2 class="heading">八维匹配与底线状态</h2>
+              <div id="breakdown" class="breakdown"></div>
+              <div id="summary" class="summary"></div>
+              <div class="share-panel">
+                <div class="share-head">
+                  <div>
+                    <h3>把结果做成一张分享卡</h3>
+                    <p>
+                      图片展示城市、相似度和城市特征，不包含逐题答案。可预览后保存，或通过系统分享。
+                    </p>
+                  </div>
+                  <div class="share-controls">
+                    <button id="downloadButton" class="share-button" type="button">保存图片</button
+                    ><button id="shareButton" class="share-button" type="button" hidden>
+                      系统分享
+                    </button>
+                  </div>
+                </div>
+                <canvas
+                  id="shareCanvas"
+                  width="1080"
+                  height="1350"
+                  role="img"
+                  aria-label="城市匹配分享卡预览"
+                ></canvas>
+                <p id="shareStatus" class="muted" role="status" aria-live="polite"></p>
+              </div>
+              <details id="methodDetails">
+                <summary>另外两座候选 · 匹配规则与城市画像</summary>
+                <div id="runnerups" class="runnerups" style="margin-top: 12px"></div>
+                <p>
+                  每题五个选项按显示顺序记为 0、1、2、3、4
+                  分，城市画像也用同一尺度。分值表示倾向，不表示好坏。各维度的两端定义见下表。
+                </p>
+                <div class="tablewrap" tabindex="0" aria-label="各维度评分尺度，可横向滚动">
+                  <table class="matrix scale-table">
+                    <thead>
+                      <tr>
+                        <th>维度</th>
+                        <th>0 分倾向</th>
+                        <th>4 分倾向</th>
+                      </tr>
+                    </thead>
+                    <tbody id="scales"></tbody>
+                  </table>
+                </div>
+                <p>
+                  单题相似度 = (1 − |城市画像 − 你的选项分| ÷ 4) ×
+                  100%。普通、重要、我的底线的权重分别为 1、2、3。总相似度 = 各题相似度 × 权重的总和
+                  ÷ 权重总和，最后四舍五入。
+                </p>
+                <p>
+                  底线按该维度分差 ≤ 1
+                  视为满足。城市先按未满足底线数量从少到多排序，再按总相似度从高到低；同分按城市名称排序。若没有城市满足全部底线，会明确提示，仍保留候选，供你查看取舍。底线未设置数量上限。
+                </p>
+                <div class="tablewrap" tabindex="0" aria-label="城市画像表，可横向滚动">
+                  <table class="matrix">
+                    <thead>
+                      <tr>
+                        <th>城市</th>
+                        <th>节奏</th>
+                        <th>职业</th>
+                        <th>气候</th>
+                        <th>文化</th>
+                        <th>预算</th>
+                        <th>自然</th>
+                        <th>通勤</th>
+                        <th>多元</th>
+                      </tr>
+                    </thead>
+                    <tbody id="matrix"></tbody>
+                  </table>
+                </div>
+                <p>
+                  画像版本：生活方式示例
+                  v2。城市画像是编辑性预设，未使用统计调查或心理量表校准，不能充分表达城区、行业、季节与个人差异。它不是官方统计、实时房租、工资、天气或安全数据；相似度不代表迁居成功率或城市优劣。
+                </p>
+              </details>
+              <div class="notice">
+                结果仅供生活方式参考。搬迁或择业前，请结合工作机会、预算、家庭情况及最新可靠信息独立判断。答案保存在当前页面内存，关闭或刷新即清空。
+              </div>
+              <div class="actions">
+                <button id="edit" class="text" type="button">← 返回修改答案</button
+                ><button id="again" class="button" type="button">重新测试 ↻</button>
+              </div>
+            </div>
+            <div class="pair-panel">
+              <details id="pairDetails">
+                <summary>邀请伴侣、室友或家人，在本机一起对照</summary>
+                <p class="pair-intro">
+                  把设备交给第二人，轮流完成 8
+                  题。答题期间会隐藏第一人的结果；第二人点击“查看双人对照”后，双方偏好差异会一起展示。答案只留在当前页面，请在双方愿意时使用。
+                </p>
+                <button id="pairBegin" class="button" type="button">交给第二人答题 →</button>
+                <div id="pairQuiz" hidden>
+                  <div class="quizmeta"><span id="pairCount"></span><span id="pairPct"></span></div>
+                  <div
+                    class="progress"
+                    role="progressbar"
+                    aria-label="第二人答题进度"
+                    aria-valuemin="0"
+                    aria-valuemax="8"
+                  >
+                    <div id="pairFill" class="fill"></div>
+                  </div>
+                  <div class="pair-question-card">
+                    <div id="pairDim" class="dim"></div>
+                    <h2 id="pairTitle" class="qtitle" tabindex="-1"></h2>
+                    <p id="pairSub" class="qsub"></p>
+                    <div
+                      id="pairOptions"
+                      class="options"
+                      role="radiogroup"
+                      aria-labelledby="pairTitle"
+                    ></div>
+                    <div class="priority-wrap">
+                      <div class="priority-head">
+                        <span class="priority-label">这项对你有多重要？</span
+                        ><span class="priority-help">底线按画像差距 ≤ 1 分判断</span>
+                      </div>
+                      <div
+                        id="pairPriorities"
+                        class="priorities"
+                        role="group"
+                        aria-label="第二人的偏好重要性"
+                      ></div>
+                    </div>
+                    <div class="actions">
+                      <button id="pairBack" class="text" type="button">← 上一题</button
+                      ><button id="pairNext" class="button" type="button" disabled>
+                        选择一项继续 →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div id="pairReport" class="pair-report" hidden>
+                  <div class="eyebrow">A + B · LOCAL MATCH</div>
+                  <h2 id="pairCity" class="pair-city" tabindex="-1"></h2>
+                  <div id="pairFormula" class="pair-formula"></div>
+                  <div id="pairStats" class="pair-stats"></div>
+                  <div id="pairBottomLines" class="pair-conflicts"></div>
+                  <div id="pairConflicts" class="pair-conflicts"></div>
+                  <div id="pairCandidates" class="runnerups" style="margin-top: 12px"></div>
+                  <p class="pair-formula">
+                    共同候选只是帮助双方讨论的起点，仅供生活方式参考，不代表关系评价或居住决策。
+                  </p>
+                  <div class="pair-actions">
+                    <button id="pairRedo" class="text" type="button">重新填写第二人答案</button
+                    ><button id="pairReturn" class="text" type="button">
+                      返回第一人结果，清除第二人答案
+                    </button>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">
+        当前页面不收集、上传或持久化答案。双人模式请使用同一设备并轮流填写。所有城市画像仅作生活方式示例。
+      </footer>
+    </div>
+    <script>
+      "use strict";
+      const QUESTIONS = [
+        {
+          axis: "pace",
+          dim: "生活节奏",
+          title: "理想中的普通一天，是什么速度？",
+          sub: "选最接近你日常感受的一项。",
+          options: [
+            "慢慢来，留白多一点",
+            "从容有序，不必赶时间",
+            "张弛有度，效率和生活都要",
+            "喜欢忙起来、充实而利落",
+            "节奏越快越有能量",
+          ],
+        },
+        {
+          axis: "career",
+          dim: "职业偏好",
+          title: "选择工作机会时，你更在意什么？",
+          sub: "想象一个愿意长期投入的工作环境。",
+          options: [
+            "稳定和生活边界最重要",
+            "专业成长踏实，变化不必太快",
+            "发展机会与个人时间都重要",
+            "行业活跃，机会多一些更好",
+            "高密度机会和挑战让我兴奋",
+          ],
+        },
+        {
+          axis: "climate",
+          dim: "气候偏好",
+          title: "哪一种天气让你更愿意出门？",
+          sub: "只比较总体气温倾向；湿度、降雨和极端天气未单独建模。",
+          options: [
+            "偏凉一点也舒服",
+            "能接受冷冬，喜欢季节变化",
+            "更重视温和的总体体感",
+            "更喜欢偏暖、较少冷天",
+            "最在意暖冬，能接受炎热夏季",
+          ],
+        },
+        {
+          axis: "culture",
+          dim: "文化氛围",
+          title: "你希望周末的文化活动有多丰富？",
+          sub: "想想喜欢的城市文化与日常活动。",
+          options: [
+            "安静日常为主，活动少些也自在",
+            "偶尔逛小店、看展览就满足",
+            "传统文化和新鲜活动适量都有",
+            "喜欢热闹多样，常能试新活动",
+            "活动丰富、国际交流越多越好",
+          ],
+        },
+        {
+          axis: "budget",
+          dim: "生活预算",
+          title: "你希望每月开销大致是什么感觉？",
+          sub: "这是个人消费承受偏好，不是城市物价承诺。",
+          options: [
+            "尽可能省心省钱，预算优先",
+            "生活舒适，但会比较在意开支",
+            "为了喜欢的日常，愿意平衡预算",
+            "愿为便利、选择和品质多花一些",
+            "更重视机会与便利，预算弹性较大",
+          ],
+        },
+        {
+          axis: "nature",
+          dim: "亲近自然",
+          title: "理想居住地周围，你最想拥有？",
+          sub: "选择最影响日常幸福感的环境。",
+          options: [
+            "街区便利就好，市区活动够多",
+            "周末偶尔能去绿地放松",
+            "城市生活和户外体验都想要",
+            "常去公园、山水或海边走走",
+            "自然风景在日常里不可或缺",
+          ],
+        },
+        {
+          axis: "commute",
+          dim: "日常通勤",
+          title: "通勤和城市交通，你最期待？",
+          sub: "这里比较交通资源偏好，不承诺通勤时长；实际线路要按工作地点确认。",
+          options: [
+            "在附近生活，通勤越简单越好",
+            "短途出行舒服就够了",
+            "地铁与短途出行都方便最好",
+            "公共交通发达，去哪儿都顺手",
+            "枢纽和城市资源丰富，选择越多越好",
+          ],
+        },
+        {
+          axis: "community",
+          dim: "人群与多元",
+          title: "身边的城市生活，你喜欢哪种感觉？",
+          sub: "想象喜欢的社区气质和日常相遇方式。",
+          options: [
+            "熟悉安静，邻里感更重要",
+            "生活圈舒服，节奏亲切",
+            "包容自然、相处自在就很好",
+            "年轻多元，认识新朋友机会多",
+            "开放国际，各种生活方式都能找到",
+          ],
+        },
+      ];
+      const CITIES = [
+        {
+          name: "上海",
+          tagline: "资源密集，选择丰富",
+          desc: "行业机会多、交通发达；开销与通勤需要规划。",
+          profile: {
+            pace: 4,
+            career: 4,
+            climate: 2,
+            culture: 4,
+            budget: 3,
+            nature: 1,
+            commute: 4,
+            community: 4,
+          },
+          features: {
+            pace: "快节奏与充足选择",
+            career: "密集的行业与职业机会",
+            climate: "偏湿润的四季体感",
+            culture: "多元丰富的城市文化",
+            budget: "开销与预算需仔细规划",
+            nature: "自然空间要按住处挑",
+            commute: "较完善的公共交通",
+            community: "多样的人群与生活方式",
+          },
+        },
+        {
+          name: "成都",
+          tagline: "松弛日常，烟火气足",
+          desc: "休闲选择丰富；行业机会结合个人方向筛选。",
+          profile: {
+            pace: 2,
+            career: 3,
+            climate: 2,
+            culture: 4,
+            budget: 1,
+            nature: 3,
+            commute: 3,
+            community: 4,
+          },
+          features: {
+            pace: "松弛与热闹并存",
+            career: "持续发展的行业机会",
+            climate: "总体较温和，冬季仍可能湿冷",
+            culture: "活跃的餐饮与文化生活",
+            budget: "日常预算相对灵活",
+            nature: "丰富的户外出行选择",
+            commute: "公共交通兼顾城区生活",
+            community: "亲切多样的生活圈",
+          },
+        },
+        {
+          name: "杭州",
+          tagline: "数字产业与山水相伴",
+          desc: "自然空间和数字产业有吸引力；住房与通勤需要细看。",
+          profile: {
+            pace: 3,
+            career: 4,
+            climate: 2,
+            culture: 4,
+            budget: 2,
+            nature: 4,
+            commute: 4,
+            community: 4,
+          },
+          features: {
+            pace: "效率与生活体验交织",
+            career: "活跃的数字与创新行业",
+            climate: "四季变化而偏湿润",
+            culture: "创意与历史生活交叠",
+            budget: "热门地段预算需测算",
+            nature: "日常易接触湖山户外",
+            commute: "成熟城市交通与地铁",
+            community: "开放多元的社群",
+          },
+        },
+        {
+          name: "苏州",
+          tagline: "古典园林与现代园区",
+          desc: "古城、园林与现代产业并存；居住区取决于工作地点。",
+          profile: {
+            pace: 2,
+            career: 3,
+            climate: 2,
+            culture: 3,
+            budget: 1,
+            nature: 4,
+            commute: 3,
+            community: 3,
+          },
+          features: {
+            pace: "相对从容的日常",
+            career: "现代产业园区机会",
+            climate: "四季清晰且较湿润",
+            culture: "古城传统与现代生活",
+            budget: "住房区位选择灵活",
+            nature: "园林绿意与水乡环境",
+            commute: "通勤依具体区位而异",
+            community: "安静熟悉的社区气质",
+          },
+        },
+        {
+          name: "深圳",
+          tagline: "年轻活力，职业机会活跃",
+          desc: "创新行业和年轻社群突出；住房成本应纳入预算。",
+          profile: {
+            pace: 4,
+            career: 4,
+            climate: 4,
+            culture: 4,
+            budget: 3,
+            nature: 3,
+            commute: 4,
+            community: 4,
+          },
+          features: {
+            pace: "快节奏、机会密集",
+            career: "创新与成长型行业",
+            climate: "冬季偏温暖",
+            culture: "年轻且持续变化",
+            budget: "住房与生活预算要规划",
+            nature: "滨海户外生活",
+            commute: "地铁与城区交通较便利",
+            community: "年轻多元的生活圈",
+          },
+        },
+        {
+          name: "南京",
+          tagline: "历史底蕴与都市便利",
+          desc: "高校与文化资源丰富；结合工作地点看生活半径。",
+          profile: {
+            pace: 2,
+            career: 3,
+            climate: 1,
+            culture: 3,
+            budget: 1,
+            nature: 3,
+            commute: 4,
+            community: 3,
+          },
+          features: {
+            pace: "生活与效率平衡",
+            career: "高校与产业服务机会",
+            climate: "季节体感明显",
+            culture: "历史与当代交织",
+            budget: "预算随区域而异",
+            nature: "绿地与周边户外兼有",
+            commute: "地铁方便串联日常",
+            community: "高校带来多元氛围",
+          },
+        },
+        {
+          name: "青岛",
+          tagline: "海风、山景与宜居街区",
+          desc: "海滨和户外环境吸引人；职业机会按行业匹配。",
+          profile: {
+            pace: 2,
+            career: 3,
+            climate: 1,
+            culture: 3,
+            budget: 1,
+            nature: 4,
+            commute: 3,
+            community: 3,
+          },
+          features: {
+            pace: "悠闲的海滨节奏",
+            career: "多元产业选择",
+            climate: "偏清凉的季节体感",
+            culture: "海滨城市日常文化",
+            budget: "居住区位选择多",
+            nature: "海岸、山景与公园",
+            commute: "通勤需结合区位",
+            community: "舒适亲切的社区",
+          },
+        },
+        {
+          name: "广州",
+          tagline: "务实活力，日常美味丰盛",
+          desc: "商业机会和饮食文化突出；暖湿气候与通勤需考虑。",
+          profile: {
+            pace: 3,
+            career: 4,
+            climate: 4,
+            culture: 4,
+            budget: 2,
+            nature: 2,
+            commute: 4,
+            community: 4,
+          },
+          features: {
+            pace: "忙碌与市井交织",
+            career: "商业与服务业机会",
+            climate: "温暖湿润",
+            culture: "饮食与商贸文化多元",
+            budget: "生活方式对应多种预算",
+            nature: "城市绿地与周边户外",
+            commute: "公共交通选择丰富",
+            community: "务实开放的社区",
+          },
+        },
+        {
+          name: "厦门",
+          tagline: "海风日常，城市规模舒展",
+          desc: "滨海生活和户外便利；工作与住房成本需核对。",
+          profile: {
+            pace: 1,
+            career: 2,
+            climate: 3,
+            culture: 3,
+            budget: 2,
+            nature: 4,
+            commute: 2,
+            community: 3,
+          },
+          features: {
+            pace: "舒缓留白的生活",
+            career: "岗位需按产业匹配",
+            climate: "温暖、有海风",
+            culture: "滨海与年轻文化",
+            budget: "热门区域住房预算需了解",
+            nature: "海岸户外融入生活",
+            commute: "通勤看岛内外区位",
+            community: "亲近自然的街区感",
+          },
+        },
+        {
+          name: "武汉",
+          tagline: "大城便利，日常烟火浓",
+          desc: "高校、交通和消费选择丰富；夏季体感偏热。",
+          profile: {
+            pace: 3,
+            career: 3,
+            climate: 1,
+            culture: 3,
+            budget: 0,
+            nature: 3,
+            commute: 4,
+            community: 4,
+          },
+          features: {
+            pace: "忙碌又有烟火气",
+            career: "高校与多行业机会",
+            climate: "冬夏体感差异较大",
+            culture: "江湖气与日常文化",
+            budget: "生活开销选择灵活",
+            nature: "水岸与城市绿地",
+            commute: "地铁公交选择丰富",
+            community: "年轻亲切的多元氛围",
+          },
+        },
+        {
+          name: "昆明",
+          tagline: "气候温和，户外感舒适",
+          desc: "户外体验与体感舒适；职业选择宜按行业考察。",
+          profile: {
+            pace: 1,
+            career: 2,
+            climate: 2,
+            culture: 2,
+            budget: 1,
+            nature: 4,
+            commute: 2,
+            community: 3,
+          },
+          features: {
+            pace: "从容、有生活留白",
+            career: "机会结合行业筛选",
+            climate: "温和、适合户外",
+            culture: "自在的地方日常",
+            budget: "预算因区域而不同",
+            nature: "亲近自然与户外",
+            commute: "生活圈需按区域规划",
+            community: "亲切、适合慢慢熟悉",
+          },
+        },
+        {
+          name: "长沙",
+          tagline: "夜生活热闹，生活气氛浓",
+          desc: "消费文化和夜生活突出；夏季偏热，行业按需筛选。",
+          profile: {
+            pace: 3,
+            career: 3,
+            climate: 1,
+            culture: 4,
+            budget: 0,
+            nature: 2,
+            commute: 3,
+            community: 4,
+          },
+          features: {
+            pace: "休闲时间热闹活跃",
+            career: "产业与服务业机会",
+            climate: "冬夏体感差异较大",
+            culture: "餐饮娱乐文化鲜活",
+            budget: "生活预算选择灵活",
+            nature: "近郊与城市绿地",
+            commute: "交通结合生活圈安排",
+            community: "外向包容的社区氛围",
+          },
+        },
+      ];
+      const PRIORITY_LABELS = { 1: "普通", 2: "重要", 3: "我的底线" };
+      let answers = Array(QUESTIONS.length).fill(null);
+      let priorities = Array(QUESTIONS.length).fill(1);
+      let step = 0;
+      let pairAnswers = Array(QUESTIONS.length).fill(null);
+      let pairPriorities = Array(QUESTIONS.length).fill(1);
+      let pairStep = 0;
+      const $ = (id) => document.getElementById(id);
+      const views = { intro: $("intro"), quiz: $("quiz"), result: $("result") };
+      const SCALE_ENDPOINTS = {
+        pace: ["慢节奏、生活留白", "快节奏、高强度日常"],
+        career: ["稳定与生活边界", "机会密度与职业挑战"],
+        climate: ["偏凉体感", "暖冬倾向，能接受热夏"],
+        culture: ["安静、活动需求少", "活动丰富、国际交流多"],
+        budget: ["低开销、预算优先", "预算弹性大，接受较高开销"],
+        nature: ["街区便利优先", "日常亲近自然"],
+        commute: ["附近生活、简单出行", "交通枢纽与线路资源丰富"],
+        community: ["熟悉安静的生活圈", "开放、多元与国际交流"],
+      };
+      function clearPair() {
+        pairAnswers = Array(QUESTIONS.length).fill(null);
+        pairPriorities = Array(QUESTIONS.length).fill(1);
+        pairStep = 0;
+        $("pairCity").textContent = "";
+        $("pairFormula").textContent = "";
+        for (const id of [
+          "pairStats",
+          "pairBottomLines",
+          "pairConflicts",
+          "pairCandidates",
+          "pairOptions",
+          "pairPriorities",
+        ])
+          $(id).replaceChildren();
+        $("pairQuiz").hidden = true;
+        $("pairReport").hidden = true;
+        $("pairBegin").hidden = false;
+        $("pairDetails").open = false;
+        setPairPrivacy(false);
+      }
+      function focusQuestion(pairMode) {
+        const id = pairMode ? "pairTitle" : "title";
+        $(id).focus({ preventScroll: true });
+        $(id).scrollIntoView({ block: "start", behavior: "smooth" });
+      }
+      function show(name) {
+        Object.entries(views).forEach(([key, el]) => (el.hidden = key !== name));
+        if (name !== "quiz") window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function selectionsFor(values, weights) {
+        return QUESTIONS.map((q, i) => ({ axis: q.axis, target: values[i], weight: weights[i] }));
+      }
+      function calculateCityMatch(profile, selections) {
+        if (!Array.isArray(selections) || !selections.length) return 0;
+        let total = 0,
+          weightTotal = 0;
+        for (const item of selections) {
+          const weight = Number(item.weight) || 1;
+          total += weight * (1 - Math.abs(profile[item.axis] - item.target) / 4);
+          weightTotal += weight;
+        }
+        return weightTotal ? Math.round((total / weightTotal) * 100) : 0;
+      }
+      function hardLineMisses(profile, values, weights) {
+        return QUESTIONS.reduce(
+          (n, q, i) => n + (weights[i] === 3 && Math.abs(profile[q.axis] - values[i]) > 1 ? 1 : 0),
+          0,
+        );
+      }
+      function rankCities(values = answers, weights = priorities) {
+        const selections = selectionsFor(values, weights);
+        return CITIES.map((city) => ({
+          city,
+          score: calculateCityMatch(city.profile, selections),
+          misses: hardLineMisses(city.profile, values, weights),
+        })).sort(
+          (a, b) =>
+            a.misses - b.misses ||
+            b.score - a.score ||
+            a.city.name.localeCompare(b.city.name, "zh-CN"),
+        );
+      }
+      function makeButton(text, className, attrs = {}) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = text;
+        button.className = className;
+        for (const [key, value] of Object.entries(attrs)) button.setAttribute(key, value);
+        return button;
+      }
+      function addArrowNavigation(container, selector, onSelect) {
+        if (container.dataset.arrowNavigation === "ready") return;
+        container.dataset.arrowNavigation = "ready";
+        container.addEventListener("keydown", (event) => {
+          const controls = [...container.querySelectorAll(selector)];
+          const current = controls.indexOf(document.activeElement);
+          if (current < 0 || !controls.length) return;
+          let next = current;
+          if (event.key === "ArrowDown" || event.key === "ArrowRight")
+            next = (current + 1) % controls.length;
+          else if (event.key === "ArrowUp" || event.key === "ArrowLeft")
+            next = (current - 1 + controls.length) % controls.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = controls.length - 1;
+          else return;
+          event.preventDefault();
+          controls[next].focus();
+          if (onSelect) onSelect(controls[next]);
+        });
+      }
+      function drawPriorityButtons(container, selected, onChange) {
+        container.replaceChildren();
+        [
+          [1, "普通"],
+          [2, "重要"],
+          [3, "我的底线"],
+        ].forEach(([weight, label]) => {
+          const button = makeButton(label, "priority", {
+            "aria-pressed": String(selected === weight),
+            "data-weight": String(weight),
+          });
+          button.addEventListener("click", () => onChange(weight));
+          container.append(button);
+        });
+      }
+      function renderQuiz(index, values, weights, pairMode) {
+        const q = QUESTIONS[index],
+          picked = values[index];
+        const ids = pairMode
+          ? {
+              count: "pairCount",
+              pct: "pairPct",
+              fill: "pairFill",
+              quiz: "pairQuiz",
+              dim: "pairDim",
+              title: "pairTitle",
+              sub: "pairSub",
+              options: "pairOptions",
+              priorities: "pairPriorities",
+              back: "pairBack",
+              next: "pairNext",
+            }
+          : {
+              count: "count",
+              pct: "pct",
+              fill: "fill",
+              quiz: "quiz",
+              dim: "dim",
+              title: "title",
+              sub: "sub",
+              options: "options",
+              priorities: "priorities",
+              back: "back",
+              next: "next",
+            };
+        const pct = Math.round(((index + 1) / QUESTIONS.length) * 100);
+        $(ids.count).textContent = "第 " + (index + 1) + " 题，共 " + QUESTIONS.length + " 题";
+        $(ids.pct).textContent = pct + "%";
+        $(ids.fill).style.width = pct + "%";
+        $(ids.quiz)
+          .querySelector("[role=progressbar]")
+          .setAttribute("aria-valuenow", String(index + 1));
+        $(ids.dim).textContent = q.dim;
+        $(ids.title).textContent = q.title;
+        $(ids.sub).textContent = q.sub;
+        const options = $(ids.options);
+        options.replaceChildren();
+        q.options.forEach((label, choice) => {
+          const button = makeButton("", "option", {
+            role: "radio",
+            "aria-pressed": String(picked === choice),
+            "aria-checked": String(picked === choice),
+            tabindex: String(picked === choice || (picked === null && choice === 0) ? 0 : -1),
+          });
+          button.dataset.choice = String(choice);
+          button.innerHTML =
+            '<span class="dot" aria-hidden="true">✓</span><span class="olabel"></span><span class="onum">0' +
+            (choice + 1) +
+            "</span>";
+          button.querySelector(".olabel").textContent = label;
+          button.addEventListener("click", () => {
+            values[index] = choice;
+            renderQuiz(pairMode ? pairStep : step, values, weights, pairMode);
+            $(ids.options)
+              .querySelector('[data-choice="' + choice + '"]')
+              .focus();
+          });
+          options.append(button);
+        });
+        addArrowNavigation(options, ".option", (button) => button.click());
+        const updatePriority = (weight) => {
+          weights[index] = weight;
+          drawPriorityButtons($(ids.priorities), weights[index], updatePriority);
+          $(ids.priorities)
+            .querySelector('[data-weight="' + weight + '"]')
+            .focus();
+        };
+        drawPriorityButtons($(ids.priorities), weights[index], updatePriority);
+        $(ids.back).textContent = index === 0 ? "← 返回结果" : "← 上一题";
+        $(ids.next).disabled = picked === null;
+        $(ids.next).textContent =
+          index === QUESTIONS.length - 1
+            ? pairMode
+              ? "查看双人对照 →"
+              : "查看匹配结果 →"
+            : "下一题 →";
+        $(ids.title).focus({ preventScroll: true });
+      }
+      function renderMainQuestion() {
+        renderQuiz(step, answers, priorities, false);
+        $("back").textContent = step === 0 ? "← 返回介绍" : "← 上一题";
+        focusQuestion(false);
+      }
+      function renderPairQuestion() {
+        renderQuiz(pairStep, pairAnswers, pairPriorities, true);
+        $("pairBack").textContent = pairStep === 0 ? "← 返回第一人结果" : "← 上一题";
+        focusQuestion(true);
+      }
+      function axisSimilarity(city, questionIndex, values) {
+        const q = QUESTIONS[questionIndex];
+        return Math.round((1 - Math.abs(city.profile[q.axis] - values[questionIndex]) / 4) * 100);
+      }
+      function addText(parent, tag, className, value) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        node.textContent = value;
+        parent.append(node);
+        return node;
+      }
+      function drawReasons(city) {
+        const matches = QUESTIONS.map((q, i) => ({
+          q,
+          i,
+          diff: Math.abs(city.profile[q.axis] - answers[i]),
+          weight: priorities[i],
+        }))
+          .filter((item) => item.diff <= 1)
+          .sort((a, b) => a.diff - b.diff || b.weight - a.weight || a.i - b.i)
+          .slice(0, 3);
+        const reasons = $("reasons");
+        reasons.replaceChildren(
+          ...matches.map(({ q, i, diff }) => {
+            const card = document.createElement("article");
+            card.className = "reason";
+            addText(card, "em", "", diff === 0 ? "高度贴合" : "较接近");
+            const line = addText(card, "p", "", "");
+            line.textContent =
+              "你选择了「" +
+              q.options[answers[i]] +
+              "」，" +
+              city.name +
+              "的" +
+              city.features[q.axis] +
+              "和这份偏好相近。";
+            return card;
+          }),
+        );
+        if (!matches.length) {
+          const card = document.createElement("article");
+          card.className = "reason";
+          addText(card, "em", "", "暂无明显贴合项");
+          addText(card, "p", "", "这组城市画像与本次偏好差异较大，可结合下方八维明细重新权衡。");
+          reasons.append(card);
+        }
+        const frictionItems = QUESTIONS.map((q, i) => ({
+          q,
+          i,
+          diff: Math.abs(city.profile[q.axis] - answers[i]),
+          weight: priorities[i],
+        }))
+          .filter((item) => item.diff >= 2)
+          .sort((a, b) => b.diff - a.diff || b.weight - a.weight || a.i - b.i)
+          .slice(0, 3);
+        const frictions = $("frictions");
+        frictions.replaceChildren();
+        if (!frictionItems.length) {
+          const card = document.createElement("article");
+          card.className = "reason";
+          addText(card, "em", "", "暂未发现明显差异");
+          addText(
+            card,
+            "p",
+            "",
+            "这只是预设画像下的初步结果，仍建议结合实际居住区域和工作地点判断。",
+          );
+          frictions.append(card);
+        } else
+          frictionItems.forEach(({ q, i, diff }) => {
+            const card = document.createElement("article");
+            card.className = "reason friction";
+            addText(card, "em", "", priorities[i] === 3 ? "底线未满足" : "可以权衡");
+            addText(
+              card,
+              "p",
+              "",
+              "你偏好「" +
+                q.options[answers[i]] +
+                "」；" +
+                city.name +
+                "的" +
+                city.features[q.axis] +
+                "与选项相差 " +
+                diff +
+                " 分。",
+            );
+            frictions.append(card);
+          });
+      }
+      function drawBreakdown(city) {
+        const box = $("breakdown");
+        box.replaceChildren(
+          ...QUESTIONS.map((q, i) => {
+            const diff = Math.abs(city.profile[q.axis] - answers[i]),
+              score = axisSimilarity(city, i, answers),
+              row = document.createElement("div");
+            row.className = "axis-row";
+            const left = document.createElement("div");
+            addText(left, "span", "axis-name", q.dim);
+            const center = document.createElement("div");
+            addText(
+              center,
+              "div",
+              "axis-text",
+              "你的偏好：" +
+                q.options[answers[i]] +
+                "（" +
+                answers[i] +
+                "/4） · " +
+                city.name +
+                "：" +
+                city.features[q.axis] +
+                "（" +
+                city.profile[q.axis] +
+                "/4）",
+            );
+            const bar = document.createElement("div");
+            bar.className = "axis-bar";
+            const fill = document.createElement("span");
+            fill.style.width = score + "%";
+            bar.append(fill);
+            center.append(bar);
+            const right = document.createElement("div");
+            addText(right, "div", "axis-score", score + "%");
+            const status = document.createElement("div");
+            status.className = "axis-status" + (priorities[i] === 3 && diff > 1 ? " warn" : "");
+            status.textContent =
+              priorities[i] === 3
+                ? diff <= 1
+                  ? "底线满足"
+                  : "底线未满足"
+                : PRIORITY_LABELS[priorities[i]] + " · 相差 " + diff + " 分";
+            right.append(status);
+            row.append(left, center, right);
+            return row;
+          }),
+        );
+      }
+      function drawMatrix() {
+        const scales = $("scales");
+        scales.replaceChildren(
+          ...QUESTIONS.map((q) => {
+            const tr = document.createElement("tr");
+            addText(tr, "th", "", q.dim);
+            SCALE_ENDPOINTS[q.axis].forEach((text) => addText(tr, "td", "", text));
+            return tr;
+          }),
+        );
+        const matrix = $("matrix");
+        matrix.replaceChildren(
+          ...CITIES.map((city) => {
+            const tr = document.createElement("tr"),
+              name = document.createElement("th");
+            name.scope = "row";
+            name.innerHTML = "<strong></strong><small></small>";
+            name.querySelector("strong").textContent = city.name + " · " + city.tagline;
+            name.querySelector("small").textContent = city.desc;
+            tr.append(name);
+            QUESTIONS.forEach((q) => {
+              const td = document.createElement("td");
+              td.innerHTML = "<span></span><small></small>";
+              td.querySelector("span").textContent = city.profile[q.axis] + "/4";
+              td.querySelector("small").textContent = city.features[q.axis];
+              tr.append(td);
+            });
+            return tr;
+          }),
+        );
+      }
+      function drawResults() {
+        clearPair();
+        const list = rankCities(),
+          best = list[0],
+          hero = $("hero");
+        hero.innerHTML =
+          '<div class="hero"><div class="dim">底线优先后的推荐城市</div><div class="row"><h1 id="resultTitle" tabindex="-1"></h1><span class="score"></span></div><p class="description"></p><div class="status-line"></div></div>';
+        hero.querySelector("h1").textContent = best.city.name;
+        hero.querySelector(".score").textContent = best.score + "%";
+        hero.querySelector(".description").textContent = best.city.tagline + " · " + best.city.desc;
+        const chip = document.createElement("span");
+        chip.className = "status-chip" + (best.misses ? " alert" : "");
+        const hardCount = priorities.filter((w) => w === 3).length;
+        chip.textContent = best.misses
+          ? "候选中没有城市满足全部底线；本城仍有 " + best.misses + " 项未满足"
+          : hardCount
+            ? "你标记的 " + hardCount + " 项底线均满足"
+            : "本次未设置底线";
+        hero.querySelector(".status-line").append(chip);
+        drawReasons(best.city);
+        drawBreakdown(best.city);
+        const runnerups = $("runnerups");
+        runnerups.replaceChildren(
+          ...list.slice(1, 3).map(({ city, score, misses }) => {
+            const el = document.createElement("article");
+            el.className = "mini";
+            const row = document.createElement("div");
+            row.className = "row";
+            const title = addText(row, "h3", "", city.name);
+            const scoreEl = addText(row, "span", "miniscore", score + "%");
+            el.append(row);
+            addText(el, "p", "", city.tagline + " · " + city.desc);
+            const flags = document.createElement("div");
+            flags.className = "mini-flags";
+            addText(
+              flags,
+              "span",
+              "mini-flag" + (misses ? " warn" : ""),
+              misses
+                ? "未满足底线 " + misses + " 项"
+                : priorities.includes(3)
+                  ? "底线均满足"
+                  : "本次未设置底线",
+            );
+            el.append(flags);
+            runnerups.append(el);
+            return el;
+          }),
+        );
+        const summary = $("summary");
+        summary.replaceChildren();
+        addText(summary, "b", "", "本次偏好摘要");
+        addText(
+          summary,
+          "div",
+          "",
+          QUESTIONS.map(
+            (q, i) =>
+              q.dim + "（" + PRIORITY_LABELS[priorities[i]] + "）：" + q.options[answers[i]],
+          ).join(" · "),
+        );
+        drawMatrix();
+        drawShareCard(best.city, best.score);
+        $("shareButton").hidden = !(navigator.share && navigator.canShare);
+        $("shareStatus").textContent = "";
+        show("result");
+        $("resultTitle").focus({ preventScroll: true });
+      }
+      function drawShareCard(city, score) {
+        const canvas = $("shareCanvas"),
+          ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.fillStyle = "#f3f0e6";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#e6eddf";
+        ctx.beginPath();
+        ctx.arc(930, 190, 220, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#315f4d";
+        ctx.font = "700 36px sans-serif";
+        ctx.fillText("城市生活图鉴", 94, 112);
+        ctx.fillStyle = "#707971";
+        ctx.font = "28px sans-serif";
+        ctx.fillText("你的生活方式匹配结果", 94, 174);
+        ctx.fillStyle = "#fffefa";
+        ctx.beginPath();
+        ctx.roundRect(64, 235, 952, 870, 38);
+        ctx.fill();
+        ctx.fillStyle = "#315f4d";
+        ctx.font = "32px sans-serif";
+        ctx.fillText("底线优先后的推荐城市", 112, 318);
+        ctx.fillStyle = "#263530";
+        ctx.font = "700 104px sans-serif";
+        ctx.fillText(city.name, 108, 460);
+        ctx.fillStyle = "#315f4d";
+        ctx.font = "700 76px Georgia,serif";
+        ctx.fillText(score + "%", 112, 575);
+        ctx.fillStyle = "#707971";
+        ctx.font = "28px sans-serif";
+        ctx.fillText("加权生活偏好相似度", 112, 627);
+        ctx.fillStyle = "#263530";
+        ctx.font = "34px sans-serif";
+        ctx.fillText(city.tagline, 112, 740);
+        ctx.fillStyle = "#59645b";
+        ctx.font = "27px sans-serif";
+        let y = 810;
+        const shareFeatures = QUESTIONS.map((q, i) => ({
+          axis: q.axis,
+          score: axisSimilarity(city, i, answers),
+          weight: priorities[i],
+        }))
+          .sort((a, b) => b.score - a.score || b.weight - a.weight)
+          .slice(0, 4);
+        for (const item of shareFeatures) {
+          ctx.fillText("· " + city.features[item.axis], 125, y);
+          y += 53;
+        }
+        ctx.fillStyle = "#707971";
+        ctx.font = "25px sans-serif";
+        ctx.fillText("仅供生活方式参考 · 城市画像为编辑性预设", 94, 1190);
+        ctx.fillText("由 8 项偏好加权计算，底线与差异请看详情", 94, 1235);
+        $("shareCanvas").setAttribute(
+          "aria-label",
+          "推荐城市 " + city.name + "，加权相似度 " + score + "%，仅供生活方式参考",
+        );
+      }
+      function downloadCanvas() {
+        const canvas = $("shareCanvas");
+        $("shareStatus").textContent = "正在生成图片…";
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            $("shareStatus").textContent = "当前浏览器无法生成图片，请尝试更新浏览器。";
+            return;
+          }
+          const url = URL.createObjectURL(blob),
+            link = document.createElement("a");
+          link.href = url;
+          link.download = "性格匹配城市-结果卡.png";
+          document.body.append(link);
+          link.click();
+          link.remove();
+          $("shareStatus").textContent =
+            "图片已生成。若内置浏览器未保存，请长按预览图或用系统浏览器打开。";
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }, "image/png");
+      }
+      async function shareResult() {
+        const canvas = $("shareCanvas");
+        try {
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+          if (!blob) throw new Error("生成失败");
+          const file = new File([blob], "性格匹配城市-结果卡.png", { type: "image/png" });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: "我的性格匹配城市",
+              text: "生活方式匹配结果，仅供参考",
+            });
+            $("shareStatus").textContent = "已交给系统分享。";
+            return;
+          }
+          downloadCanvas();
+        } catch (error) {
+          if (error && error.name === "AbortError") return;
+          downloadCanvas();
+        }
+      }
+      function setPairPrivacy(hidden) {
+        $("personalView").hidden = hidden;
+      }
+      function beginPair() {
+        pairAnswers = Array(QUESTIONS.length).fill(null);
+        pairPriorities = Array(QUESTIONS.length).fill(1);
+        pairStep = 0;
+        setPairPrivacy(true);
+        $("pairDetails").open = true;
+        $("pairBegin").hidden = true;
+        $("pairQuiz").hidden = false;
+        $("pairReport").hidden = true;
+        renderPairQuestion();
+        $("pairTitle").focus({ preventScroll: true });
+        window.scrollTo({
+          top: $("pairDetails").getBoundingClientRect().top + window.scrollY - 18,
+          behavior: "smooth",
+        });
+      }
+      function rankPairCities() {
+        return CITIES.map((city) => {
+          const scoreA = calculateCityMatch(city.profile, selectionsFor(answers, priorities)),
+            scoreB = calculateCityMatch(city.profile, selectionsFor(pairAnswers, pairPriorities)),
+            missA = hardLineMisses(city.profile, answers, priorities),
+            missB = hardLineMisses(city.profile, pairAnswers, pairPriorities),
+            misses = missA + missB,
+            balance = Math.round(0.7 * Math.min(scoreA, scoreB) + 0.3 * ((scoreA + scoreB) / 2));
+          return { city, scoreA, scoreB, missA, missB, misses, balance };
+        }).sort(
+          (a, b) =>
+            a.misses - b.misses ||
+            b.balance - a.balance ||
+            a.city.name.localeCompare(b.city.name, "zh-CN"),
+        );
+      }
+      function drawPairResults() {
+        const list = rankPairCities(),
+          best = list[0];
+        $("pairCity").textContent = "共同候选 · " + best.city.name + " · " + best.city.tagline;
+        $("pairFormula").textContent =
+          "排序先看双方底线未满足总数（越少越前），再看平衡分：70% × 两人较低个人匹配度 + 30% × 两人平均匹配度。平衡分 " +
+          best.balance +
+          "%。";
+        $("pairStats").innerHTML =
+          '<div class="pair-stat"><strong>' +
+          best.scoreA +
+          '%</strong><span>第一人个人匹配</span></div><div class="pair-stat"><strong>' +
+          best.scoreB +
+          '%</strong><span>第二人个人匹配</span></div><div class="pair-stat"><strong>' +
+          best.misses +
+          "</strong><span>双方底线未满足总数</span></div>";
+        const bottom = $("pairBottomLines");
+        bottom.replaceChildren();
+        addText(bottom, "strong", "", "共同候选的底线状态");
+        addText(
+          bottom,
+          "p",
+          "",
+          best.misses
+            ? "没有城市同时满足双方全部底线；" +
+                best.city.name +
+                "未满足第一人 " +
+                best.missA +
+                " 项、第二人 " +
+                best.missB +
+                " 项。"
+            : "这座城市满足本次双方已标记的全部底线。",
+        );
+        for (const [person, vals, ws] of [
+          ["第一人", answers, priorities],
+          ["第二人", pairAnswers, pairPriorities],
+        ]) {
+          const missed = QUESTIONS.filter(
+            (q, i) => ws[i] === 3 && Math.abs(best.city.profile[q.axis] - vals[i]) > 1,
+          ).map((q) => q.dim);
+          if (missed.length) addText(bottom, "p", "", person + "未满足：" + missed.join("、"));
+        }
+        const conflicts = QUESTIONS.map((q, i) => ({
+          q,
+          i,
+          diff: Math.abs(answers[i] - pairAnswers[i]),
+          importance: priorities[i] + pairPriorities[i],
+        }))
+          .filter((item) => item.diff > 0)
+          .sort((a, b) => b.diff * b.importance - a.diff * a.importance || a.i - b.i)
+          .slice(0, 3);
+        const conflictBox = $("pairConflicts");
+        conflictBox.replaceChildren();
+        addText(
+          conflictBox,
+          "strong",
+          "",
+          conflicts.length ? "两人最值得聊聊的差异" : "两人在八项选择上相同；重要性仍可各自不同",
+        );
+        const listEl = document.createElement("ul");
+        conflicts.forEach(({ q, i, diff }) => {
+          const li = document.createElement("li");
+          li.textContent =
+            q.dim +
+            "：第一人偏好「" +
+            q.options[answers[i]] +
+            "」，第二人偏好「" +
+            q.options[pairAnswers[i]] +
+            "」（选项差 " +
+            diff +
+            " 分）。";
+          listEl.append(li);
+        });
+        conflictBox.append(listEl);
+        const candidates = $("pairCandidates");
+        candidates.replaceChildren(
+          ...list.slice(1, 3).map((item) => {
+            const card = document.createElement("article");
+            card.className = "mini";
+            const row = document.createElement("div");
+            row.className = "row";
+            addText(row, "h3", "", item.city.name);
+            addText(row, "span", "miniscore", item.balance + "%");
+            card.append(row);
+            addText(
+              card,
+              "p",
+              "",
+              item.city.tagline +
+                " · 第一人 " +
+                item.scoreA +
+                "%，第二人 " +
+                item.scoreB +
+                "%；底线未满足 " +
+                item.misses +
+                " 项。",
+            );
+            candidates.append(card);
+            return card;
+          }),
+        );
+        $("pairQuiz").hidden = true;
+        $("pairReport").hidden = false;
+        $("pairCity").focus({ preventScroll: true });
+        $("pairReport").scrollIntoView({ block: "start", behavior: "smooth" });
+      }
+      $("start").addEventListener("click", () => {
+        step = 0;
+        show("quiz");
+        renderMainQuestion();
+      });
+      $("back").addEventListener("click", () => {
+        if (step) {
+          step--;
+          renderMainQuestion();
+        } else show("intro");
+      });
+      $("next").addEventListener("click", () => {
+        if (answers[step] === null) return;
+        if (step < QUESTIONS.length - 1) {
+          step++;
+          renderMainQuestion();
+        } else drawResults();
+      });
+      $("edit").addEventListener("click", () => {
+        clearPair();
+        step = 0;
+        show("quiz");
+        renderMainQuestion();
+      });
+      $("again").addEventListener("click", () => {
+        answers = Array(QUESTIONS.length).fill(null);
+        priorities = Array(QUESTIONS.length).fill(1);
+        step = 0;
+        clearPair();
+        for (const id of ["hero", "reasons", "frictions", "breakdown", "summary", "runnerups", "matrix", "scales"]) $(id).replaceChildren();
+        $("shareCanvas").getContext("2d")?.clearRect(0, 0, 1080, 1350);
+        $("shareStatus").textContent = "";
+        show("quiz");
+        renderMainQuestion();
+      });
+      $("downloadButton").addEventListener("click", downloadCanvas);
+      $("shareButton").addEventListener("click", shareResult);
+      $("pairBegin").addEventListener("click", beginPair);
+      $("pairBack").addEventListener("click", () => {
+        if (pairStep) {
+          pairStep--;
+          renderPairQuestion();
+        } else {
+          clearPair();
+          $("hero").scrollIntoView({ block: "start", behavior: "smooth" });
+        }
+      });
+      $("pairNext").addEventListener("click", () => {
+        if (pairAnswers[pairStep] === null) return;
+        if (pairStep < QUESTIONS.length - 1) {
+          pairStep++;
+          renderPairQuestion();
+        } else drawPairResults();
+      });
+      $("pairRedo").addEventListener("click", beginPair);
+      $("pairReturn").addEventListener("click", () => {
+        clearPair();
+        $("hero").scrollIntoView({ block: "start", behavior: "smooth" });
+      });
+    </script>
+  </body>
+</html>
