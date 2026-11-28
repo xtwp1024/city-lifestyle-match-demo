@@ -12,11 +12,11 @@
         --paper: #f7f5ef;
         --card: #fffefa;
         --ink: #263530;
-        --muted: #707971;
+        --muted: #667066;
         --line: #e8e7df;
         --green: #315f4d;
         --mint: #e9f0e8;
-        --orange: #aa5b3f;
+        --orange: #9b4e32;
         --orange-bg: #f8eee8;
         font-family:
           Inter,
@@ -275,7 +275,7 @@
         cursor: pointer;
       }
       .option:hover,
-      .option[aria-pressed="true"] {
+      .option[aria-checked="true"] {
         border-color: var(--green);
         background: #f0f5ef;
       }
@@ -289,7 +289,7 @@
         border-radius: 50%;
         color: transparent;
       }
-      .option[aria-pressed="true"] .dot {
+      .option[aria-checked="true"] .dot {
         background: var(--green);
         color: white;
       }
@@ -750,7 +750,7 @@
         margin-top: 33px;
         padding-top: 14px;
         border-top: 1px solid var(--line);
-        color: #858b83;
+        color: var(--muted);
         font-size: 10px;
         line-height: 1.8;
       }
@@ -1126,7 +1126,7 @@
                   </div>
                   <div class="pair-question-card">
                     <div id="pairDim" class="dim"></div>
-                    <h2 id="pairTitle" class="qtitle" tabindex="-1"></h2>
+                    <h1 id="pairTitle" class="qtitle" tabindex="-1"></h1>
                     <p id="pairSub" class="qsub"></p>
                     <div
                       id="pairOptions"
@@ -1156,11 +1156,12 @@
                 </div>
                 <div id="pairReport" class="pair-report" hidden>
                   <div class="eyebrow">A + B · LOCAL MATCH</div>
-                  <h2 id="pairCity" class="pair-city" tabindex="-1"></h2>
+                  <h1 id="pairCity" class="pair-city" tabindex="-1"></h1>
                   <div id="pairFormula" class="pair-formula"></div>
                   <div id="pairStats" class="pair-stats"></div>
                   <div id="pairBottomLines" class="pair-conflicts"></div>
                   <div id="pairConflicts" class="pair-conflicts"></div>
+                  <h2 class="heading">其他相近选择</h2>
                   <div id="pairCandidates" class="runnerups" style="margin-top: 12px"></div>
                   <p class="pair-formula">
                     共同候选只是帮助双方讨论的起点，仅供生活方式参考，不代表关系评价或居住决策。
@@ -1761,7 +1762,6 @@
         q.options.forEach((label, choice) => {
           const button = makeButton("", "option", {
             role: "radio",
-            "aria-pressed": String(picked === choice),
             "aria-checked": String(picked === choice),
             tabindex: String(picked === choice || (picked === null && choice === 0) ? 0 : -1),
           });
@@ -2060,7 +2060,7 @@
         ctx.fillStyle = "#315f4d";
         ctx.font = "700 36px sans-serif";
         ctx.fillText("城市生活图鉴", 94, 112);
-        ctx.fillStyle = "#707971";
+        ctx.fillStyle = "#667066";
         ctx.font = "28px sans-serif";
         ctx.fillText("你的生活方式匹配结果", 94, 174);
         ctx.fillStyle = "#fffefa";
@@ -2076,7 +2076,7 @@
         ctx.fillStyle = "#315f4d";
         ctx.font = "700 76px Georgia,serif";
         ctx.fillText(score + "%", 112, 575);
-        ctx.fillStyle = "#707971";
+        ctx.fillStyle = "#667066";
         ctx.font = "28px sans-serif";
         ctx.fillText("加权生活偏好相似度", 112, 627);
         ctx.fillStyle = "#263530";
@@ -2096,7 +2096,7 @@
           ctx.fillText("· " + city.features[item.axis], 125, y);
           y += 53;
         }
-        ctx.fillStyle = "#707971";
+        ctx.fillStyle = "#667066";
         ctx.font = "25px sans-serif";
         ctx.fillText("仅供生活方式参考 · 城市画像为编辑性预设", 94, 1190);
         ctx.fillText("由 8 项偏好加权计算，底线与差异请看详情", 94, 1235);
